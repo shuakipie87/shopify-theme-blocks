@@ -1,0 +1,64 @@
+{% liquid
+  assign icon_image = block.settings.icon_image
+  assign icon_width = block.settings.icon_width
+  assign icon_width_mobile = block.settings.icon_width_mobile
+  assign icon_link = block.settings.icon_link
+  assign icon_alt = block.settings.icon_alt
+  assign id = block.id | default: section.id
+%}
+
+{% render 'icon',
+    icon_image: icon_image,
+    id: id,
+    icon_width: icon_width,
+    icon_width_mobile: icon_width_mobile,
+    icon_link: icon_link,
+    icon_alt: icon_alt
+%}
+
+{% schema %}
+{
+  "name": "t:blocks.icon.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "icon_image",
+      "label": "t:blocks.icon.settings.icon-image.label"
+    },
+    {
+      "type": "range",
+      "id": "icon_width",
+      "label": "t:blocks.icon.settings.icon-width.label",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "icon_width_mobile",
+      "label": "t:blocks.icon.settings.icon-width-mobile.label",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 24
+    },
+    {
+      "type": "url",
+      "id": "icon_link",
+      "label": "t:blocks.icon.settings.icon-link.label"
+    },
+    {
+      "type": "text",
+      "id": "icon_alt",
+      "label": "t:blocks.icon.settings.icon-alt.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.icon.name"
+    }
+  ]
+}
+{% endschema %}

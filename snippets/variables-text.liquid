@@ -1,0 +1,89 @@
+{% capture calculated_font_size %}
+    {% if text_size == 'custom' -%}
+        {%  render 'design.clamp', min: font_size_mobile, max: font_size_desktop %}
+    {%- else -%}
+        {{ text_size }};
+    {%- endif %}
+{% endcapture %}
+
+<style>
+    .text--{{ id }} {
+        font-size: {{ calculated_font_size }}
+
+        {% if letter_spacing != blank -%}
+            letter-spacing: calc({{calculated_font_size | replace: ';', ''}} * {{ letter_spacing | divided_by: 1000.0 }});
+        {% endif %}
+
+        {% render 'if-exists-css' key: 'text-align', value: text_alignment_mobile %}
+        {% render 'if-exists-css' key: 'line-height', value: line_height %}
+        {% render 'if-exists-css' key: 'text-transform', value: text_transform %}
+        {% if font_weight_mobile and enable_text_color_mobile == true -%}
+            {% render 'if-exists-css' key: 'font-weight', value: font_weight_mobile %}
+        {% else -%}
+            {% render 'if-exists-css' key: 'font-weight', value: font_weight %}
+        {% endif %}
+        {% render 'if-exists-css' key: 'font-style', value: text_style %}
+        {% render 'if-exists-css' key: 'text-decoration', value: text_decoration %}
+        {% if text_color_mobile -%}
+            {% render 'if-exists-css' key: 'color', value: text_color_mobile %}
+        {% else -%}
+            {% render 'if-exists-css' key: 'color', value: text_color %}
+        {% endif %}
+        {% render 'if-exists-css' key: 'font-family', value: font_family %}
+
+        {% if apply_gradient_to_bold_text_mobile == true -%}
+            @media screen and (max-width: 768px) {
+                :is(b, strong) {
+                    background: {{ gradient_color_mobile }};
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    color: transparent;
+                    font-weight: inherit;
+                }
+            }
+        {% elsif apply_gradient_to_bold_text == true and enable_text_color_mobile == false -%}
+            :is(b, strong) {
+                background: {{ gradient_color }};
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                color: transparent;
+                font-weight: inherit;
+            }
+        {% endif %}
+    }
+
+    .text--{{ id }} :is(b, strong) {
+        {% if font_weight_mobile and enable_text_color_mobile == true -%}
+            {% render 'if-exists-css' key: 'font-weight', value: font_weight_mobile %}
+        {% else -%}
+            {% render 'if-exists-css' key: 'font-weight', value: font_weight %}
+        {% endif %}
+    }
+
+    @media screen and (min-width: 768px) {
+        .text--{{ id }} {
+            {% render 'if-exists-css' key: 'text-align', value: text_alignment %}
+            {% render 'if-exists-css' key: 'color', value: text_color %}
+            {% if apply_gradient_to_bold_text == true and enable_text_color_mobile == true -%}
+                :is(b, strong) {
+                    background: {{ gradient_color }};
+                    -webkit-background-clip: text;
+                    background-clip: text;
+                    -webkit-text-fill-color: transparent;
+                    color: transparent;
+                    font-weight: inherit;
+                }
+            {% endif %}
+            {% if font_weight and enable_text_color_mobile == true -%}
+                {% render 'if-exists-css' key: 'font-weight', value: font_weight %}
+            {% endif %}
+            :is(b, strong) {
+                {% if font_weight and enable_text_color_mobile == true -%}
+                    {% render 'if-exists-css' key: 'font-weight', value: font_weight %}
+                {% endif %}
+            }
+        }
+    }
+</style>
